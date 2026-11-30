@@ -139,30 +139,59 @@
             </div>
         </section>
 
-        <!-- Ons Idee Sectie -->
-        <section id="ons-idee" class="py-20 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h2 class="font-serif text-3xl md:text-4xl font-bold text-earth-900 mb-6">Ons Idee</h2>
-                <p class="text-earth-700 max-w-3xl mx-auto text-lg leading-relaxed mb-12">
-                    Bij LeftOverly geloven we dat er in elk restje een heerlijk gerecht schuilt. Jaarlijks gooien we kilo's goed voedsel weg, simpelweg omdat we niet weten wat we ermee moeten maken. Door in te vullen wat je nog hebt liggen, bedenkt LeftOverly het perfecte recept voor je. Zo bespaar je geld, ontdek je nieuwe smaken én help je mee tegen voedselverspilling.
+        <!-- Waar heb je zin in? Sectie -->
+        <section id="waar-heb-je-zin-in" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="inline-flex items-center gap-2 bg-sage-100 text-brand-800 border border-sage-200 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                    <i class="fa-solid fa-wand-magic-sparkles text-brand-500"></i> Trek-zoeker
+                </span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-earth-900 mb-4">Waar heb je zin in?</h2>
+                <p class="text-earth-700 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed mb-8">
+                    Trek in iets zouts, iets zoets, chocola of een snelle comfort-snack? Typ hieronder waar je zin in hebt en ontdek direct bijpassende recepten.
                 </p>
-                
-                <div class="grid sm:grid-cols-3 gap-8">
-                    <div class="p-6 bg-cream-50 rounded-3xl border border-cream-200">
-                        <div class="w-12 h-12 bg-sage-200 text-brand-700 rounded-2xl flex items-center justify-center text-xl mx-auto mb-4"><i class="fa-solid fa-leaf"></i></div>
-                        <h3 class="font-bold text-earth-900 mb-2">Minder Verspilling</h3>
-                        <p class="text-sm text-earth-600">Red voedsel van de prullenbak door te koken met wat je al hebt.</p>
-                    </div>
-                    <div class="p-6 bg-cream-50 rounded-3xl border border-cream-200">
-                        <div class="w-12 h-12 bg-sage-200 text-brand-700 rounded-2xl flex items-center justify-center text-xl mx-auto mb-4"><i class="fa-solid fa-piggy-bank"></i></div>
-                        <h3 class="font-bold text-earth-900 mb-2">Geld Besparen</h3>
-                        <p class="text-sm text-earth-600">Voorkom onnodige tripjes naar de supermarkt en bespaar flink op je boodschappen.</p>
-                    </div>
-                    <div class="p-6 bg-cream-50 rounded-3xl border border-cream-200">
-                        <div class="w-12 h-12 bg-sage-200 text-brand-700 rounded-2xl flex items-center justify-center text-xl mx-auto mb-4"><i class="fa-solid fa-lightbulb"></i></div>
-                        <h3 class="font-bold text-earth-900 mb-2">Nieuwe Inspiratie</h3>
-                        <p class="text-sm text-earth-600">Ontdek verrassende recepten en smaakcombinaties die je anders nooit had geprobeerd.</p>
-                    </div>
+
+                <!-- Zoekbalk voor trek / smaak -->
+                <div class="bg-cream-50 p-2.5 sm:p-3 rounded-2xl sm:rounded-full shadow-md shadow-brand-500/5 border border-cream-200 max-w-2xl mx-auto">
+                    <form id="craving-search-form" class="flex flex-col sm:flex-row items-center gap-2">
+                        <div class="flex-1 w-full relative flex items-center bg-white rounded-xl sm:rounded-full px-4 py-2.5 border border-cream-200 focus-within:border-brand-500 transition-colors">
+                            <i class="fa-solid fa-magnifying-glass text-brand-500 mr-3"></i>
+                            <input type="text" id="craving-input" placeholder="Bijv. iets zouts, chocola, zoet, pasta, snack..." class="w-full bg-transparent border-none outline-none text-earth-900 placeholder-earth-500 text-sm">
+                            <button type="button" id="clear-craving-btn" onclick="clearCravingSearch()" class="hidden text-earth-400 hover:text-earth-700 ml-2" aria-label="Wis zoekopdracht">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto bg-brand-500 hover:bg-brand-600 text-cream-50 font-semibold px-7 py-3 rounded-xl sm:rounded-full transition-colors flex items-center justify-center gap-2 shrink-0 shadow-sm">
+                            <i class="fa-solid fa-utensils"></i> Zoek recepten
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Snelle suggestie-knoppen -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 max-w-2xl mx-auto mt-5">
+                    <span class="text-xs font-semibold text-earth-600 mr-1">Snel kiezen:</span>
+                    <button type="button" onclick="searchCraving('iets zouts')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-cream-50 hover:bg-sage-100 text-earth-800 hover:text-brand-800 border border-cream-200 transition-colors">
+                        🥨 Iets zouts
+                    </button>
+                    <button type="button" onclick="searchCraving('iets zoets')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-cream-50 hover:bg-sage-100 text-earth-800 hover:text-brand-800 border border-cream-200 transition-colors">
+                        🍯 Iets zoets
+                    </button>
+                    <button type="button" onclick="searchCraving('chocola')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-cream-50 hover:bg-sage-100 text-earth-800 hover:text-brand-800 border border-cream-200 transition-colors">
+                        🍫 Chocola
+                    </button>
+                    <button type="button" onclick="searchCraving('comfort food')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-cream-50 hover:bg-sage-100 text-earth-800 hover:text-brand-800 border border-cream-200 transition-colors">
+                        🧀 Comfort food
+                    </button>
+                    <button type="button" onclick="searchCraving('gezond')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-cream-50 hover:bg-sage-100 text-earth-800 hover:text-brand-800 border border-cream-200 transition-colors">
+                        🥗 Iets gezonds
+                    </button>
+                    <button type="button" onclick="searchCraving('snel')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-cream-50 hover:bg-sage-100 text-earth-800 hover:text-brand-800 border border-cream-200 transition-colors">
+                        ⚡ Snel klaar
+                    </button>
+                </div>
+
+                <!-- Resultaten van 'Waar heb je zin in?' -->
+                <div id="craving-results-container" class="hidden mt-12 text-left pt-10 border-t border-cream-200">
+                    <!-- Dynamisch gevuld via JavaScript -->
                 </div>
             </div>
         </section>
@@ -1859,6 +1888,171 @@
                     </div>
                 </div>
             `).join('');
+        }
+
+        // 'Waar heb je zin in?' zoekfunctie op de homepagina
+        function searchCraving(rawQuery) {
+            const input = document.getElementById('craving-input');
+            const clearBtn = document.getElementById('clear-craving-btn');
+            const resultsContainer = document.getElementById('craving-results-container');
+            if (!resultsContainer) return;
+
+            const query = (rawQuery || '').trim();
+            if (input && input.value !== query) {
+                input.value = query;
+            }
+
+            if (!query) {
+                clearCravingSearch();
+                return;
+            }
+
+            if (clearBtn) clearBtn.classList.remove('hidden');
+
+            const q = query.toLowerCase();
+
+            // Koppel veelvoorkomende trekwensen aan passende recepten, tags en ingrediënten
+            const cravingRules = [
+                {
+                    triggers: ['zout', 'zouts', 'hartig', 'hartigs', 'kaas', 'snack', 'borrel', 'chips'],
+                    tags: ['Snack', 'Comfort Food'],
+                    keywords: ['kaas', 'zout', 'chips', 'salami', 'worst', 'feta', 'pesto', 'sojasaus', 'bladerdeeg', 'nacho']
+                },
+                {
+                    triggers: ['zoet', 'zoets', 'suiker', 'toetje', 'dessert', 'ontbijt', 'pannenkoek', 'appel', 'banaan'],
+                    tags: ['Zoet', 'Ontbijt'],
+                    keywords: ['suiker', 'kaneel', 'banaan', 'appel', 'honing', 'yoghurt', 'muesli', 'wentelteefjes', 'pannenkoek']
+                },
+                {
+                    triggers: ['chocola', 'chocolade', 'choco', 'cacao'],
+                    tags: ['Zoet'],
+                    keywords: ['chocola', 'banaan', 'kaneel', 'appel', 'pannenkoek', 'yoghurt']
+                },
+                {
+                    triggers: ['gezond', 'gezonds', 'fris', 'licht', 'groente', 'groenten', 'salade'],
+                    tags: ['Gezond', 'Vegetarisch'],
+                    keywords: ['komkommer', 'spinazie', 'avocado', 'paprika', 'tomaat', 'linzen', 'broccoli', 'bloemkool']
+                },
+                {
+                    triggers: ['snel', 'vlug', 'haast', 'makkelijk', 'simpel'],
+                    tags: ['Snel'],
+                    keywords: ['5 min', '6 min', '7 min', '8 min', '10 min']
+                },
+                {
+                    triggers: ['warm', 'comfort', 'pasta', 'pizza', 'tosti', 'soep'],
+                    tags: ['Comfort Food', 'Pasta', 'Soep'],
+                    keywords: ['pasta', 'pizza', 'tosti', 'soep', 'risotto', 'gnocchi', 'lasagne', 'stoof']
+                }
+            ];
+
+            const activeRules = cravingRules.filter(rule =>
+                rule.triggers.some(t => q.includes(t) || t.includes(q))
+            );
+
+            // Bepaal directe matches en eventuele zoete/hartige alternatieven (bijv. bij chocola)
+            let matches = recipes.filter(recipe => {
+                const titleMatch = recipe.title.toLowerCase().includes(q);
+                const catMatch = recipe.category.toLowerCase().includes(q);
+                const tagDirectMatch = recipe.tags.some(tag => tag.toLowerCase().includes(q));
+                const ingDirectMatch = recipe.ingredients.some(ing =>
+                    ing.name.toLowerCase().includes(q) || ing.keyword.toLowerCase().includes(q)
+                );
+
+                const ruleMatch = activeRules.some(rule =>
+                    recipe.tags.some(tag => rule.tags.includes(tag)) ||
+                    rule.keywords.some(kw =>
+                        recipe.title.toLowerCase().includes(kw) ||
+                        recipe.time.toLowerCase().includes(kw) ||
+                        recipe.ingredients.some(ing => ing.name.toLowerCase().includes(kw) || ing.keyword.toLowerCase().includes(kw))
+                    )
+                );
+
+                return titleMatch || catMatch || tagDirectMatch || ingDirectMatch || ruleMatch;
+            });
+
+            const isChocolaFallback = (q.includes('chocola') || q.includes('choco')) &&
+                !matches.some(r => r.title.toLowerCase().includes('chocola'));
+
+            resultsContainer.classList.remove('hidden');
+
+            if (matches.length > 0) {
+                resultsContainer.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-earth-900">
+                                ${isChocolaFallback
+                                    ? `Geen puur chocoladerecept, wel heerlijke zoete alternatieven voor "${query}"`
+                                    : `Recepten voor "${query}"`}
+                            </h3>
+                            <p class="text-sm text-earth-600 mt-1">Klik op een gerecht om het volledige recept te bekijken.</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-sage-100 text-brand-800 px-3.5 py-1.5 rounded-full border border-sage-200 self-start sm:self-auto">
+                            ${matches.length} ${matches.length === 1 ? 'recept' : 'recepten'}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${matches.map(recipe => `
+                            <div onclick="openRecipeModal(${recipe.id})" class="bg-cream-50 rounded-3xl overflow-hidden shadow-sm hover:shadow-md border border-cream-200 transition-all cursor-pointer group flex flex-col">
+                                <div class="relative h-48 overflow-hidden shrink-0 bg-cream-200">
+                                    <img src="${recipe.image}" alt="${recipe.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute top-3 left-3 bg-brand-500 text-cream-50 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg shadow-sm">
+                                        ${recipe.category}
+                                    </div>
+                                </div>
+                                <div class="p-5 flex flex-col flex-1">
+                                    <h4 class="font-bold text-earth-900 text-lg mb-2 line-clamp-2 group-hover:text-brand-600 transition-colors">${recipe.title}</h4>
+                                    <div class="flex flex-wrap gap-1.5 mb-3">
+                                        ${recipe.tags.slice(0, 3).map(tag => `
+                                            <span class="text-[11px] font-medium bg-white text-earth-700 border border-cream-200 px-2.5 py-0.5 rounded-full">${tag}</span>
+                                        `).join('')}
+                                    </div>
+                                    <div class="mt-auto pt-3 border-t border-cream-200 flex items-center gap-4 text-xs font-medium text-earth-600">
+                                        <span class="flex items-center gap-1.5"><i class="fa-regular fa-clock text-brand-500"></i> ${recipe.time}</span>
+                                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-fire text-brand-500"></i> ${recipe.kcal} kcal</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                resultsContainer.innerHTML = `
+                    <div class="bg-cream-50 border border-cream-200 rounded-3xl p-8 text-center max-w-xl mx-auto">
+                        <div class="w-12 h-12 rounded-2xl bg-sage-100 text-brand-600 flex items-center justify-center text-xl mx-auto mb-3">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-earth-900">Geen directe match voor "${query}"</h3>
+                        <p class="text-sm text-earth-600 mt-1.5 mb-4">Probeer bijvoorbeeld "iets zouts", "iets zoets", "pasta" of bekijk al onze recepten.</p>
+                        <button type="button" onclick="showAllRecipes(event)" class="bg-brand-500 hover:bg-brand-600 text-cream-50 text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">
+                            Bekijk alle recepten
+                        </button>
+                    </div>
+                `;
+            }
+
+            resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function clearCravingSearch() {
+            const input = document.getElementById('craving-input');
+            const clearBtn = document.getElementById('clear-craving-btn');
+            const resultsContainer = document.getElementById('craving-results-container');
+            if (input) input.value = '';
+            if (clearBtn) clearBtn.classList.add('hidden');
+            if (resultsContainer) {
+                resultsContainer.classList.add('hidden');
+                resultsContainer.innerHTML = '';
+            }
+        }
+
+        const cravingForm = document.getElementById('craving-search-form');
+        if (cravingForm) {
+            cravingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const input = document.getElementById('craving-input');
+                searchCraving(input ? input.value : '');
+            });
         }
 
         // Initialiseer de pagina
