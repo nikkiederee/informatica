@@ -78,7 +78,7 @@
                     <a href="#" onclick="showAllRecipes(event)" class="text-sm font-medium text-earth-700 hover:text-brand-600 transition-colors">Alle recepten</a>
                     <a href="#" onclick="showLeftoversPage(event)" class="text-sm font-medium text-earth-700 hover:text-brand-600 transition-colors">Recepten met restjes</a>
                     <a href="#" onclick="showIdeaPage(event)" class="text-sm font-medium text-earth-700 hover:text-brand-600 transition-colors">Ons idee</a>
-                    <a href="#functies" onclick="showView('landing')" class="text-sm font-medium text-earth-700 hover:text-brand-600 transition-colors">De app</a>
+                    <a href="#" onclick="showAllergensPage(event)" class="text-sm font-medium text-earth-700 hover:text-brand-600 transition-colors">Allergenen</a>
                 </nav>
 
                 <!-- CTA Knoppen -->
@@ -105,7 +105,7 @@
             <a href="#" onclick="showAllRecipes(event)" class="block px-3 py-2.5 rounded-xl text-base font-medium text-earth-800 hover:bg-sage-100 hover:text-brand-600">Alle recepten</a>
             <a href="#" onclick="showLeftoversPage(event)" class="block px-3 py-2.5 rounded-xl text-base font-medium text-earth-800 hover:bg-sage-100 hover:text-brand-600">Recepten met restjes</a>
             <a href="#" onclick="showIdeaPage(event)" class="block px-3 py-2.5 rounded-xl text-base font-medium text-earth-800 hover:bg-sage-100 hover:text-brand-600">Ons idee</a>
-            <a href="#functies" onclick="showView('landing')" class="block px-3 py-2.5 rounded-xl text-base font-medium text-earth-800 hover:bg-sage-100 hover:text-brand-600">De app</a>
+            <a href="#" onclick="showAllergensPage(event)" class="block px-3 py-2.5 rounded-xl text-base font-medium text-earth-800 hover:bg-sage-100 hover:text-brand-600">Allergenen</a>
             <div class="pt-3 border-t border-cream-200 flex flex-col gap-2">
                 <a href="#download" class="w-full text-center bg-brand-500 text-cream-50 font-semibold py-3 rounded-xl shadow-sm">
                     Download de App
@@ -386,6 +386,120 @@
                 </div>
 
                 <div id="recommended-recipes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 3 Aanbevolen recepten worden hier dynamisch geladen -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View: Allergenen Pagina (Nieuwe Pagina) -->
+    <div id="view-allergens" class="hidden min-h-screen pt-10 pb-24 bg-gradient-to-b from-cream-50 via-sage-50/40 to-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <button onclick="showView('landing')" class="text-earth-600 hover:text-brand-600 font-medium text-sm flex items-center gap-2 mb-6 transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i> Terug naar home
+                </button>
+            </div>
+
+            <div class="text-center max-w-3xl mx-auto space-y-6">
+                <span class="inline-flex items-center gap-2 bg-red-100 text-red-800 border border-red-200 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-shield-halved text-red-500"></i> Veilig Koken
+                </span>
+                <h1 class="font-serif text-3xl sm:text-5xl font-bold text-earth-900 leading-tight">
+                    Koken zonder <span class="text-red-500 italic">allergenen</span>
+                </h1>
+                <p class="text-base sm:text-lg text-earth-700 max-w-2xl mx-auto">
+                    Voer eerst in welke ingrediënten je absoluut wilt vermijden. Voer daarna je restjes in om uitsluitend veilige recepten te vinden!
+                </p>
+
+                <!-- Allergenen Invulbalk -->
+                <div class="bg-white p-2.5 sm:p-3 rounded-2xl sm:rounded-full shadow-lg shadow-red-500/10 border border-red-200 max-w-3xl mx-auto relative z-10">
+                    <form id="allergen-add-form" class="flex flex-col sm:flex-row items-center gap-2">
+                        <div class="flex-1 w-full relative flex items-center bg-cream-50 rounded-xl sm:rounded-full px-4 py-2 border border-transparent focus-within:border-red-500 focus-within:bg-white transition-colors">
+                            <i class="fa-solid fa-ban text-red-500 mr-3"></i>
+                            <input type="text" id="allergen-input" placeholder="Vermijd dit (bv. melk, pinda, gluten, noten)..." required class="w-full bg-transparent border-none outline-none text-earth-900 placeholder-earth-500 text-sm py-1.5">
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto bg-red-500 hover:bg-red-600 text-white font-semibold px-6 py-3 sm:py-2 rounded-xl sm:rounded-full transition-colors flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-plus"></i> Uitsluiten
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Gekozen Allergenen -->
+                <div id="selected-allergens-container" class="hidden text-left max-w-3xl mx-auto pt-2 mb-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-earth-700 uppercase tracking-wider">Uitgesloten allergenen & ingrediënten:</span>
+                        <button onclick="clearAllergens()" class="text-xs text-red-600 hover:text-red-800 font-medium">Wis alles</button>
+                    </div>
+                    <div id="selected-allergens-list" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="w-full h-px bg-cream-200 my-8 max-w-3xl mx-auto"></div>
+
+                <!-- Restjes Invulbalk in Allergenen view -->
+                <p class="text-sm font-bold text-earth-900 text-left max-w-3xl mx-auto mb-2">Nu je restjes toevoegen:</p>
+                <div class="bg-white p-2.5 sm:p-3 rounded-2xl sm:rounded-full shadow-lg shadow-brand-500/10 border border-cream-200 max-w-3xl mx-auto relative z-10">
+                    <form id="allergen-ingredient-add-form" class="flex flex-col sm:flex-row items-center gap-2">
+                        <div class="flex-1 w-full sm:w-auto relative flex items-center bg-cream-50 rounded-xl sm:rounded-full px-4 py-2 border border-transparent focus-within:border-brand-500 focus-within:bg-white transition-colors">
+                            <i class="fa-solid fa-carrot text-brand-500 mr-3"></i>
+                            <input type="text" id="allergen-ingredient-input" placeholder="Voer een restje in (bv. tomaat, pasta)..." required class="w-full bg-transparent border-none outline-none text-earth-900 placeholder-earth-500 text-sm py-1.5">
+                        </div>
+                        
+                        <div class="flex w-full sm:w-auto gap-2">
+                            <input type="number" id="allergen-ingredient-amount" placeholder="Aantal" min="0.1" step="0.1" class="w-20 bg-cream-50 border border-transparent focus:border-brand-500 rounded-xl sm:rounded-full px-3 py-2 outline-none text-earth-900 text-sm">
+                            <select id="allergen-ingredient-unit" class="bg-cream-50 border border-transparent focus:border-brand-500 rounded-xl sm:rounded-full px-3 py-2 outline-none text-earth-900 text-sm font-medium">
+                                <option value="g">g</option>
+                                <option value="ml">ml</option>
+                                <option value="stuks">stuks</option>
+                                <option value="el">el</option>
+                                <option value="tl">tl</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto bg-brand-500 hover:bg-brand-600 text-cream-50 font-semibold px-6 py-3 sm:py-2 rounded-xl sm:rounded-full transition-colors flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-plus"></i> Voeg toe
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Gekozen Ingrediënten -->
+                <div id="allergen-selected-ingredients-container" class="hidden text-left max-w-3xl mx-auto pt-2">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-earth-700 uppercase tracking-wider">Jouw ingevoerde restjes:</span>
+                        <button onclick="clearIngredients()" class="text-xs text-brand-600 hover:text-brand-800 font-medium">Wis alles</button>
+                    </div>
+                    <div id="allergen-selected-ingredients-list" class="flex flex-wrap gap-2">
+                        <!-- Ingevuld via JS -->
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-cream-200 flex flex-wrap items-center justify-between gap-2">
+                        <p id="allergen-recipe-match-count" class="text-brand-700 font-semibold text-sm">
+                            <i class="fa-solid fa-utensils mr-1"></i> Voeg restjes toe om te zoeken!
+                        </p>
+                        <button onclick="showAllRecipes(event)" class="text-xs text-earth-700 hover:text-brand-600 font-semibold underline underline-offset-4 transition-colors">
+                            Bekijk alle recepten
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gevonden Recepten -->
+            <div id="allergen-search-results-section" class="hidden max-w-6xl mx-auto mt-12 text-left">
+                <!-- Dynamisch ingevuld via JavaScript -->
+            </div>
+
+            <!-- 3 Aanbevolen Recepten -->
+            <div id="allergen-recommended-recipes-section" class="max-w-6xl mx-auto mt-14 pt-10 border-t border-cream-200 text-left">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Veilige inspiratie</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-earth-900 mt-1">Aanbevolen recepten (Zonder allergenen)</h2>
+                    </div>
+                    <button onclick="showAllRecipes(event)" class="text-sm font-semibold text-brand-600 hover:text-brand-800 flex items-center gap-1.5 self-start sm:self-auto">
+                        Alle recepten bekijken <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <div id="allergen-recommended-recipes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <!-- 3 Aanbevolen recepten worden hier dynamisch geladen -->
                 </div>
             </div>
@@ -1953,6 +2067,7 @@
         // State variabelen: selectedIngredients bevat objecten { name, amount, unit }
         let currentCategory = "Alles";
         let selectedIngredients = [];
+        let selectedAllergens = [];
         let activeModalRecipeId = null;
         let activeScaleFactor = 1;
 
@@ -2039,6 +2154,17 @@
             return firstIng.replace(/\s*\(.*?\)/g, '').trim();
         }
 
+        // Helper: check of recept een van de uitgesloten allergenen bevat
+        function recipeContainsAllergens(recipe) {
+            if (selectedAllergens.length === 0) return false;
+            // Check of enig ingrediënt in het recept matcht met een geselecteerd allergeen
+            return recipe.ingredients.some(ing => {
+                const nameLower = ing.name.toLowerCase();
+                const keyLower = ing.keyword.toLowerCase();
+                return selectedAllergens.some(alg => nameLower.includes(alg) || keyLower.includes(alg));
+            });
+        }
+
         // Helper: bereken voorraadstatus voor een heel recept
         function evaluateRecipeStock(recipe, scaleFactor = 1) {
             let allMatchedHaveEnough = true;
@@ -2118,18 +2244,73 @@
             updateRecipeCount();
         }
 
-        // Toon de gekozen ingrediënten als badges onder de zoekbalk
-        function renderSelectedIngredients() {
-            if (!ingredientsContainer || !ingredientsList) return;
+        // Allergeen toevoegen aan de uitsluitlijst
+        function addAllergen(rawName) {
+            const cleanName = (rawName || '').trim().toLowerCase();
+            if (!cleanName) return;
 
-            if (selectedIngredients.length === 0) {
-                ingredientsContainer.classList.add('hidden');
-                ingredientsList.innerHTML = '';
+            if (!selectedAllergens.includes(cleanName)) {
+                selectedAllergens.push(cleanName);
+                showToast(`Allergeen '${cleanName}' uitgesloten!`);
+            }
+            renderSelectedAllergens();
+            updateRecipeCount();
+        }
+
+        // Eén allergeen verwijderen
+        function removeAllergen(index) {
+            selectedAllergens.splice(index, 1);
+            renderSelectedAllergens();
+            updateRecipeCount();
+        }
+
+        // Alle allergenen wissen
+        function clearAllergens() {
+            selectedAllergens = [];
+            renderSelectedAllergens();
+            updateRecipeCount();
+        }
+
+        // Render de gekozen allergenen als rode badges
+        function renderSelectedAllergens() {
+            const container = document.getElementById('selected-allergens-container');
+            const list = document.getElementById('selected-allergens-list');
+            if (!container || !list) return;
+
+            if (selectedAllergens.length === 0) {
+                container.classList.add('hidden');
+                list.innerHTML = '';
                 return;
             }
 
-            ingredientsContainer.classList.remove('hidden');
-            ingredientsList.innerHTML = selectedIngredients.map((item, index) => `
+            container.classList.remove('hidden');
+            list.innerHTML = selectedAllergens.map((item, index) => `
+                <span class="inline-flex items-center gap-2 bg-red-100 text-red-800 border border-red-200 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-sm">
+                    <span>${item}</span>
+                    <button type="button" onclick="removeAllergen(${index})" aria-label="Verwijder ${item}" class="w-4 h-4 rounded-full hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark text-[10px]"></i>
+                    </button>
+                </span>
+            `).join('');
+        }
+
+        // Toon de gekozen ingrediënten als badges onder de zoekbalk (sync over beide views)
+        function renderSelectedIngredients() {
+            const container1 = document.getElementById('selected-ingredients-container');
+            const list1 = document.getElementById('selected-ingredients-list');
+            
+            const container2 = document.getElementById('allergen-selected-ingredients-container');
+            const list2 = document.getElementById('allergen-selected-ingredients-list');
+
+            if (selectedIngredients.length === 0) {
+                if (container1) container1.classList.add('hidden');
+                if (list1) list1.innerHTML = '';
+                if (container2) container2.classList.add('hidden');
+                if (list2) list2.innerHTML = '';
+                return;
+            }
+
+            const htmlContent = selectedIngredients.map((item, index) => `
                 <span class="inline-flex items-center gap-2 bg-sage-100 text-brand-800 border border-sage-200 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-sm">
                     <span>${item.name}${item.amount !== null ? ` <span class="text-brand-600 font-normal">(${item.amount} ${item.unit})</span>` : ''}</span>
                     <button type="button" onclick="removeIngredient(${index})" aria-label="Verwijder ${item.name}" class="w-4 h-4 rounded-full hover:bg-brand-500 hover:text-white flex items-center justify-center transition-colors">
@@ -2137,19 +2318,29 @@
                     </button>
                 </span>
             `).join('');
+
+            if (container1) container1.classList.remove('hidden');
+            if (list1) list1.innerHTML = htmlContent;
+            
+            if (container2) container2.classList.remove('hidden');
+            if (list2) list2.innerHTML = htmlContent;
         }
 
         // Bereken hoeveel recepten matchen en toon de resultaten direct onder de zoekbalk
         function updateRecipeCount() {
+            // Filter allereerst de allergenen eruit
+            const safeRecipes = recipes.filter(r => !recipeContainsAllergens(r));
+            const countLabel1 = document.getElementById('recipe-match-count');
+            const countLabel2 = document.getElementById('allergen-recipe-match-count');
+
             if (selectedIngredients.length === 0) {
-                if (recipeMatchCount) {
-                    recipeMatchCount.innerHTML = `<i class="fa-solid fa-utensils mr-1"></i> Voeg ingrediënten toe om te zoeken!`;
-                }
-                renderSearchResults();
+                if (countLabel1) countLabel1.innerHTML = `<i class="fa-solid fa-utensils mr-1"></i> Voeg restjes toe om te zoeken!`;
+                if (countLabel2) countLabel2.innerHTML = `<i class="fa-solid fa-utensils mr-1"></i> Voeg restjes toe om te zoeken!`;
+                renderSearchResults([], safeRecipes);
                 return;
             }
 
-            const matchedRecipes = recipes
+            const matchedRecipes = safeRecipes
                 .map(recipe => ({
                     recipe,
                     matchedNames: getMatchedSearchedIngredients(recipe)
@@ -2157,34 +2348,37 @@
                 .filter(entry => entry.matchedNames.length > 0)
                 .sort((a, b) => b.matchedNames.length - a.matchedNames.length);
 
-            if (recipeMatchCount) {
-                if (matchedRecipes.length > 0) {
-                    recipeMatchCount.innerHTML = `<i class="fa-solid fa-utensils mr-1"></i> ${matchedRecipes.length} ${matchedRecipes.length === 1 ? 'recept' : 'recepten'} gevonden met jouw ingrediënten!`;
-                } else {
-                    recipeMatchCount.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> Geen directe match gevonden`;
-                }
-            }
+            const countText = matchedRecipes.length > 0 
+                ? `<i class="fa-solid fa-utensils mr-1"></i> ${matchedRecipes.length} ${matchedRecipes.length === 1 ? 'recept' : 'recepten'} gevonden met jouw ingrediënten!` 
+                : `<i class="fa-solid fa-circle-info mr-1"></i> Geen directe match gevonden (allergie-veilig)`;
 
-            renderSearchResults(matchedRecipes);
+            if (countLabel1) countLabel1.innerHTML = countText;
+            if (countLabel2) countLabel2.innerHTML = countText;
+
+            renderSearchResults(matchedRecipes, safeRecipes);
         }
 
-        // Render de receptresultaten op basis van ingevoerde restjes
-        function renderSearchResults(matchedRecipes = []) {
-            if (!searchResultsSection) return;
+        // Render de receptresultaten op basis van ingevoerde restjes (en veilig voor allergenen)
+        function renderSearchResults(matchedRecipes = [], safeRecipes = recipes) {
+            const section1 = document.getElementById('search-results-section');
+            const section2 = document.getElementById('allergen-search-results-section');
+
+            if (!section1 && !section2) return;
 
             if (selectedIngredients.length === 0) {
-                searchResultsSection.classList.add('hidden');
-                searchResultsSection.innerHTML = '';
-                renderRecommendedRecipes();
+                if (section1) { section1.classList.add('hidden'); section1.innerHTML = ''; }
+                if (section2) { section2.classList.add('hidden'); section2.innerHTML = ''; }
+                renderRecommendedRecipes(safeRecipes);
                 return;
             }
 
-            searchResultsSection.classList.remove('hidden');
+            if (section1) section1.classList.remove('hidden');
+            if (section2) section2.classList.remove('hidden');
             const hasMultipleSearched = selectedIngredients.length > 1;
 
             // Geval 1: Er zijn recepten gevonden met de gezochte ingrediënten
             if (matchedRecipes.length > 0) {
-                searchResultsSection.innerHTML = `
+                const htmlContent = `
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                         <div>
                             <h2 class="font-serif text-2xl sm:text-3xl font-bold text-earth-900">Gevonden recepten</h2>
@@ -2220,16 +2414,19 @@
                         `).join('')}
                     </div>
                 `;
-                renderRecommendedRecipes(matchedRecipes.map(m => m.recipe.id));
+
+                if (section1) section1.innerHTML = htmlContent;
+                if (section2) section2.innerHTML = htmlContent;
+                renderRecommendedRecipes(safeRecipes, matchedRecipes.map(m => m.recipe.id));
                 return;
             }
 
             // Geval 2: Geen recept gevonden met de gezochte ingrediënten
             const noMatchMessage = selectedIngredients.length === 1
-                ? 'Helaas hebben we (nog) geen recept met dit ingrediënt.'
-                : 'Helaas hebben we (nog) geen recept met deze ingrediënten.';
+                ? 'Helaas hebben we (nog) geen veilig recept met dit ingrediënt.'
+                : 'Helaas hebben we (nog) geen veilig recept met deze ingrediënten.';
 
-            searchResultsSection.innerHTML = `
+            const noMatchHtml = `
                 <div class="bg-white border border-cream-200 rounded-3xl p-6 sm:p-8 text-center shadow-sm">
                     <div class="w-12 h-12 rounded-2xl bg-sage-100 text-brand-600 flex items-center justify-center text-xl mx-auto mb-3">
                         <i class="fa-solid fa-magnifying-glass"></i>
@@ -2238,21 +2435,25 @@
                         ${noMatchMessage}
                     </h2>
                     <p class="text-sm text-earth-600 mt-1.5">
-                        Geen zorgen! Bekijk hieronder onze 3 aanbevolen recepten om toch lekker te koken.
+                        Geen zorgen! Bekijk hieronder onze 3 aanbevolen veilige recepten om toch lekker te koken.
                     </p>
                 </div>
             `;
-            renderRecommendedRecipes();
+            
+            if (section1) section1.innerHTML = noMatchHtml;
+            if (section2) section2.innerHTML = noMatchHtml;
+            renderRecommendedRecipes(safeRecipes);
         }
 
-        // Render altijd 3 aanbevolen recepten onderaan de 'Recepten met restjes' pagina
-        function renderRecommendedRecipes(excludeIds = []) {
-            if (!recommendedRecipesGrid) return;
+        // Render altijd 3 aanbevolen recepten onderaan de pagina
+        function renderRecommendedRecipes(safeRecipes = recipes, excludeIds = []) {
+            const grid1 = document.getElementById('recommended-recipes-grid');
+            const grid2 = document.getElementById('allergen-recommended-recipes-grid');
+            
+            const candidates = safeRecipes.filter(r => !excludeIds.includes(r.id));
+            const recommended = (candidates.length >= 3 ? candidates : safeRecipes).slice(0, 3);
 
-            const candidates = recipes.filter(r => !excludeIds.includes(r.id));
-            const recommended = (candidates.length >= 3 ? candidates : recipes).slice(0, 3);
-
-            recommendedRecipesGrid.innerHTML = recommended.map(recipe => {
+            const htmlContent = recommended.map(recipe => {
                 const neededIngredient = getPrimaryNeededIngredient(recipe);
                 return `
                     <div onclick="openRecipeModal(${recipe.id})" class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md border border-cream-200 transition-all cursor-pointer group flex flex-col">
@@ -2276,6 +2477,9 @@
                     </div>
                 `;
             }).join('');
+
+            if (grid1) grid1.innerHTML = htmlContent;
+            if (grid2) grid2.innerHTML = htmlContent;
         }
 
         // Formulier voor toevoegen van ingrediënten + hoeveelheid afhandelen
@@ -2430,11 +2634,13 @@
             const ideaView = document.getElementById('view-idea');
             const leftovers = document.getElementById('view-leftovers');
             const recipesView = document.getElementById('view-recipes');
+            const allergensView = document.getElementById('view-allergens');
 
             landing.classList.add('hidden');
             ideaView.classList.add('hidden');
             leftovers.classList.add('hidden');
             recipesView.classList.add('hidden');
+            if (allergensView) allergensView.classList.add('hidden');
 
             if (viewName === 'recipes') {
                 recipesView.classList.remove('hidden');
@@ -2442,10 +2648,14 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             } else if (viewName === 'leftovers') {
                 leftovers.classList.remove('hidden');
-                renderRecommendedRecipes();
+                updateRecipeCount(); // Zorg dat filters altijd toegepast worden
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             } else if (viewName === 'idea') {
                 ideaView.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (viewName === 'allergens') {
+                allergensView.classList.remove('hidden');
+                updateRecipeCount(); // Zorg dat filters altijd toegepast worden
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             } else {
                 landing.classList.remove('hidden');
@@ -2470,6 +2680,18 @@
             if (e) e.preventDefault();
 
             showView('leftovers');
+
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        // Functie om de pagina 'Allergenen' te openen
+        function showAllergensPage(e) {
+            if (e) e.preventDefault();
+
+            showView('allergens');
 
             const mobileMenu = document.getElementById('mobile-menu');
             if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
@@ -2725,6 +2947,31 @@
                 e.preventDefault();
                 const input = document.getElementById('craving-input');
                 searchCraving(input ? input.value : '');
+            });
+        }
+
+        // Formulier afhandelen in de Allergenen-sectie
+        const allergenForm = document.getElementById('allergen-add-form');
+        if (allergenForm) {
+            allergenForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const input = document.getElementById('allergen-input');
+                addAllergen(input.value);
+                input.value = "";
+            });
+        }
+
+        const allergenIngredientForm = document.getElementById('allergen-ingredient-add-form');
+        if (allergenIngredientForm) {
+            allergenIngredientForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const input = document.getElementById('allergen-ingredient-input');
+                const amountInput = document.getElementById('allergen-ingredient-amount');
+                const unitSelect = document.getElementById('allergen-ingredient-unit');
+
+                addIngredient(input.value, amountInput.value, unitSelect.value);
+                input.value = "";
+                amountInput.value = "";
             });
         }
 
