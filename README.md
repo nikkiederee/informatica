@@ -1,7 +1,9 @@
-# [LeftOverly]
+# LeftOverly
 
 ## Klantwens
-[Wie is de klant en wat wil die kunnen doen?]
+Onze klant is Ingrid!
+Ingrid (particulier) wil graag nieuwe, lekkere gerechten kunnen maken van de verschillende soorten eten die zij overhoudt, zodat zij minder vaak voedsel hoeft weg te gooien en geld bespaart.
+
 
 ## Hoofdissues
 - [D) Klantvraag en ontwerp](https://github.com/nikkiederee/informatica/issues/11)
