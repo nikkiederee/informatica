@@ -16,4 +16,4 @@ Ingrid (particulier) wil graag nieuwe, lekkere gerechten kunnen maken van de ver
 
 ## Code en demo
 - [Broncode](https://github.com/TEAM/REPO)
-- [Open de demo](https://JULLIE-DEMO)
+- https://nikkiederee.github.io/informatica/#download 
