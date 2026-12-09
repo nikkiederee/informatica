@@ -1,4 +1,10 @@
 # LeftOverly
+### **Waarom we LeftOverly zijn begonnen**
+Jaarlijks gooien huishoudens tientallen kilo's aan goed en eetbaar voedsel weg. Vaak gebeurt dat niet uit onwil, maar simpelweg door gebrek aan tijd of inspiratie aan het einde van een drukke dag. Je trekt de koelkast open, ziet een halve paprika, een restje gekookte rijst en een beetje geraspte kaas liggen, en denkt: "Hier kan ik toch niks mee?"
+
+Precies op dat moment helpt LeftOverly je op weg. Door simpelweg in te vullen welke ingrediënten en restjes je nog in huis hebt, zoekt onze slimme receptenzoeker direct naar gerechten die daarbij passen. Heb je van een bepaald ingrediënt net iets minder in huis dan het recept vraagt? Dan laten we je dat meteen zien én helpen we je om de porties eenvoudig aan te passen.
+
+Zo maken we duurzaam koken niet ingewikkeld of tijdrovend, maar juist leuk, snel en laagdrempelig. Geen ingewikkelde boodschappenlijsten voor één enkel maaltje, maar creatief aan de slag met wat er al op de plank ligt.
 
 ## Klantwens
 Onze klant is Ingrid!
